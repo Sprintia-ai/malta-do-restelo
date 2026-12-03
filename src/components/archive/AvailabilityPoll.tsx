@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Check, Loader2, Trash2, Users } from "lucide-react";
-import { datePollOptions, formatPollDay, siteContent } from "@/data/timelineData";
+import { datePollClosed, datePollOptions, formatPollDay, nextLunch, siteContent } from "@/data/timelineData";
 import {
   getVotes,
   isPollShared,
@@ -15,6 +15,8 @@ import {
 
 const copy = siteContent.nextLunchPage.availabilityPoll;
 const NAME_KEY = "almoco-poll-name";
+/** Once the vote is closed, the day of the booked lunch ("2026-12-18") is marked as chosen. */
+const chosenDate = nextLunch.date?.slice(0, 10) ?? null;
 
 /** This device's remembered name, so the voter doesn't retype it. Storage can be blocked. */
 function readName(): string {
@@ -137,10 +139,13 @@ export default function AvailabilityPoll({ year }: { year: number }) {
           <h2 id="poll-titulo" className="font-serif text-3xl font-semibold text-slate-50 sm:text-4xl">
             {copy.heading}
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-400">{copy.intro}</p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-400">
+            {datePollClosed ? copy.closedIntro : copy.intro}
+          </p>
         </header>
 
         {/* -------------------------------------------------- voting form */}
+        {!datePollClosed && (
         <form
           onSubmit={onSubmit}
           className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:p-7"
@@ -225,12 +230,13 @@ export default function AvailabilityPoll({ year }: { year: number }) {
 
           <p className="mt-4 text-sm text-slate-500">{isPollShared ? copy.liveNote : copy.deviceNote}</p>
         </form>
+        )}
 
-        {/* -------------------------------------------------- live results */}
-        <div className="mt-12">
+        {/* -------------------------------------------------- results */}
+        <div className={datePollClosed ? "" : "mt-12"}>
           <h3 className="flex items-center gap-2 font-serif text-2xl font-semibold text-slate-50">
             <Users className="h-5 w-5 text-archive-emerald" aria-hidden />
-            {copy.resultsHeading}
+            {datePollClosed ? copy.closedResultsHeading : copy.resultsHeading}
           </h3>
 
           {maxCount === 0 ? (
@@ -238,7 +244,7 @@ export default function AvailabilityPoll({ year }: { year: number }) {
           ) : (
             <ul className="mt-6 space-y-4">
               {tallies.map(({ date, voters, count }) => {
-                const leading = count > 0 && count === maxCount;
+                const leading = datePollClosed && chosenDate ? date === chosenDate : count > 0 && count === maxCount;
                 const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
                 return (
                   <li
@@ -254,7 +260,7 @@ export default function AvailabilityPoll({ year }: { year: number }) {
                       <span className="flex shrink-0 items-center gap-2">
                         {leading && (
                           <span className="rounded-full bg-archive-emerald px-2.5 py-0.5 text-xs font-bold text-archive-night">
-                            {copy.leading}
+                            {datePollClosed ? copy.chosen : copy.leading}
                           </span>
                         )}
                         <span className="text-sm tabular-nums text-slate-400">{copy.votes(count)}</span>

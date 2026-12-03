@@ -1,11 +1,13 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, CalendarDays, MapPin } from "lucide-react";
 import {
   FOUNDING_YEAR,
   HERO_IMAGE,
   currentYear,
+  formatPollDay,
+  nextLunch,
   siteContent,
   yearsOfTradition,
 } from "@/data/timelineData";
@@ -42,6 +44,37 @@ export default function Hero() {
         className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 pb-16 pt-32 sm:px-6 sm:pb-24 lg:grid-cols-[1.4fr_1fr] lg:items-end"
       >
         <div>
+          {nextLunch.date && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.05 }}
+              className="mb-8"
+            >
+              <Link
+                to="/proximo-almoco"
+                className="group inline-flex flex-col gap-2 rounded-2xl border border-archive-emerald/60 bg-archive-night/70 px-5 py-4 backdrop-blur-sm transition-colors hover:border-archive-emerald sm:flex-row sm:items-center sm:gap-5"
+              >
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-archive-emerald">
+                  {siteContent.nextLunchPage.heroBadge}
+                </span>
+                <span className="flex items-center gap-2 font-serif text-lg text-slate-50">
+                  <CalendarDays className="h-5 w-5 shrink-0 text-archive-emerald" aria-hidden />
+                  <span className="first-letter:uppercase">
+                    {formatPollDay(nextLunch.date.slice(0, 10))}, {nextLunch.date.slice(11, 16)}
+                  </span>
+                </span>
+                {nextLunch.venue && (
+                  <span className="flex items-center gap-2 font-serif text-lg text-slate-50">
+                    <MapPin className="h-5 w-5 shrink-0 text-archive-emerald" aria-hidden />
+                    {nextLunch.venue}
+                    {nextLunch.address && <>, {nextLunch.address}</>}
+                  </span>
+                )}
+              </Link>
+            </motion.div>
+          )}
+
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

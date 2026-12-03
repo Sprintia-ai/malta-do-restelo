@@ -1035,6 +1035,9 @@ export const restaurantSuggestions: RestaurantSuggestion[] = [
 /* (for the year in `nextLunch`). ISO dates; the poll tallies votes.   */
 /* ================================================================== */
 
+/** The date vote has ended: the page shows only the final results. */
+export const datePollClosed = true;
+
 export const datePollOptions: string[] = [
   "2026-12-04",
   "2026-12-11",
@@ -1330,6 +1333,8 @@ export const siteContent = {
     calendarTitle: (year: number) => `Almoço de Natal ${year} — Malta do Restelo`,
     homeBannerHeading: (year: number) => `Almoço de Natal ${year}`,
     homeBannerLink: "Ver detalhes",
+    homeBannerEyebrow: "Data marcada",
+    heroBadge: "Próximo almoço",
     availabilityPoll: {
       heading: "Votação da data",
       intro:
@@ -1356,6 +1361,10 @@ export const siteContent = {
       deviceNote:
         "Backend partilhado ainda não ativado: as respostas ficam guardadas apenas neste dispositivo.",
       liveNote: "As respostas são partilhadas e atualizam-se ao vivo para toda a malta.",
+      closedIntro:
+        "A votação está encerrada. Obrigado a todos! A data mais votada fica marcada para o almoço.",
+      closedResultsHeading: "Resultados finais",
+      chosen: "Data escolhida",
     },
     menu: {
       heading: "A Ementa do Mandarim",

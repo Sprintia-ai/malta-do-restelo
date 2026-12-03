@@ -15,8 +15,8 @@ export default function Home() {
       <Hero />
       {/* Sticky from here to the end of the page: its parent is the page's <main> */}
       <DecadeMenu />
-      <PhotoStack />
       <NextLunchBanner />
+      <PhotoStack />
       <Timeline
         id={siteContent.timeline.anchorId}
         entries={timelineEntries}
