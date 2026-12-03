@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { siteContent } from "@/data/timelineData";
+import { responsiveImage } from "@/lib/optimizedImage";
 
 export interface LightboxPhoto {
   key: string;
@@ -20,6 +21,16 @@ interface Props {
 }
 
 const a11y = siteContent.a11y;
+const LIGHTBOX_SIZES = "(min-width: 1024px) 1024px, 100vw";
+
+/** Starts downloading a photo so it is ready when swiped to. */
+function preload(src: string) {
+  const { src: url, srcSet } = responsiveImage(src);
+  const img = new Image();
+  img.sizes = LIGHTBOX_SIZES;
+  if (srcSet) img.srcset = srcSet;
+  img.src = url;
+}
 
 /** Full-screen photo viewer: arrow keys, Esc, swipe on touch, focus kept inside. */
 export default function Lightbox({ photos, index, onClose, onIndexChange }: Props) {
@@ -75,12 +86,20 @@ export default function Lightbox({ photos, index, onClose, onIndexChange }: Prop
     return () => window.removeEventListener("keydown", onKey);
   }, [open, go, onClose]);
 
+  // Load the neighbours in the background so swiping on a phone feels instant
+  useEffect(() => {
+    if (index === null || count < 2) return;
+    preload(photos[(index + 1) % count].src);
+    preload(photos[(index - 1 + count) % count].src);
+  }, [index, count, photos]);
+
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x < -80) go(1);
     else if (info.offset.x > 80) go(-1);
   };
 
   const photo = open ? photos[index] : null;
+  const image = photo ? responsiveImage(photo.src) : null;
 
   return (
     <AnimatePresence>
@@ -96,7 +115,7 @@ export default function Lightbox({ photos, index, onClose, onIndexChange }: Prop
           transition={{ duration: 0.2 }}
           onClick={onClose}
         >
-          <div className="flex items-center justify-between px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:py-4">
             <span className="text-sm tabular-nums text-slate-400">
               {index! + 1} / {count}
             </span>
@@ -105,13 +124,16 @@ export default function Lightbox({ photos, index, onClose, onIndexChange }: Prop
               type="button"
               onClick={onClose}
               aria-label={a11y.closeLightbox}
-              className="rounded-md p-2 text-slate-300 transition-colors hover:text-archive-emerald"
+              className="-mr-1 rounded-md p-2.5 text-slate-300 transition-colors hover:text-archive-emerald"
             >
               <X className="h-6 w-6" />
             </button>
           </div>
 
-          <div className="relative flex flex-1 items-center justify-center px-4 pb-4 sm:px-16" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-16 sm:pb-4"
+            onClick={(e) => e.stopPropagation()}
+          >
             {count > 1 && (
               <button
                 type="button"
@@ -134,17 +156,19 @@ export default function Lightbox({ photos, index, onClose, onIndexChange }: Prop
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.4}
                 onDragEnd={onDragEnd}
-                className="flex max-h-full max-w-5xl cursor-grab flex-col items-center active:cursor-grabbing"
+                className="flex max-h-full max-w-5xl touch-pan-y cursor-grab flex-col items-center active:cursor-grabbing"
               >
                 <img
-                  src={photo.src}
+                  src={image!.src}
+                  srcSet={image!.srcSet}
+                  sizes={LIGHTBOX_SIZES}
                   alt={photo.alt}
                   draggable={false}
-                  className="max-h-[72vh] w-auto max-w-full rounded-sm object-contain shadow-photo"
+                  className="max-h-[72vh] w-auto max-w-full select-none rounded-sm object-contain shadow-photo supports-[height:100dvh]:max-h-[72dvh]"
                 />
                 {(photo.caption || photo.meta) && (
-                  <figcaption className="mt-5 max-w-2xl text-center">
-                    {photo.caption && <p className="font-serif text-lg italic text-slate-200">{photo.caption}</p>}
+                  <figcaption className="mt-3 max-w-2xl px-2 text-center sm:mt-5">
+                    {photo.caption && <p className="font-serif text-base italic text-slate-200 sm:text-lg">{photo.caption}</p>}
                     {photo.meta && <p className="mt-1 text-sm text-slate-500">{photo.meta}</p>}
                   </figcaption>
                 )}

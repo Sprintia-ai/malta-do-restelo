@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { siteContent } from "@/data/timelineData";
+import { responsiveImage } from "@/lib/optimizedImage";
 import Lightbox, { type LightboxPhoto } from "./Lightbox";
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   emptyText?: string;
 }
 
-/** Masonry grid of photos; each opens in the lightbox. */
+/** Masonry grid of photos (two columns even on phones); each opens in the lightbox. */
 export default function PhotoGrid({ photos, emptyText }: Props) {
   const [open, setOpen] = useState<number | null>(null);
 
@@ -17,8 +18,10 @@ export default function PhotoGrid({ photos, emptyText }: Props) {
 
   return (
     <>
-      <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
-        {photos.map((photo, i) => (
+      <ul className="columns-2 gap-2.5 sm:gap-4 lg:columns-3 [&>li]:mb-2.5 sm:[&>li]:mb-4">
+        {photos.map((photo, i) => {
+          const img = responsiveImage(photo.src, 640);
+          return (
           <li key={photo.key} className="break-inside-avoid">
             <button
               type="button"
@@ -28,26 +31,29 @@ export default function PhotoGrid({ photos, emptyText }: Props) {
             >
               <span className="photo-grain relative block overflow-hidden rounded-sm border border-slate-800 bg-slate-900">
                 <img
-                  src={photo.src}
+                  src={img.src}
+                  srcSet={img.srcSet}
+                  sizes="(min-width: 1024px) 380px, 50vw"
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  className="w-full object-cover transition-transform duration-500 ease-out sm:group-hover:scale-[1.02]"
                 />
               </span>
               {(photo.caption || photo.meta) && (
-                <span className="mt-2 block">
+                <span className="mt-1.5 block sm:mt-2">
                   {photo.caption && (
-                    <span className="block font-serif text-sm italic text-slate-300 transition-colors group-hover:text-slate-100">
+                    <span className="line-clamp-3 block font-serif text-xs italic leading-snug text-slate-300 sm:line-clamp-none sm:text-sm transition-colors group-hover:text-slate-100">
                       {photo.caption}
                     </span>
                   )}
-                  {photo.meta && <span className="block text-xs text-slate-500">{photo.meta}</span>}
+                  {photo.meta && <span className="block truncate text-[11px] text-slate-500 sm:text-xs">{photo.meta}</span>}
                 </span>
               )}
             </button>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
       <Lightbox photos={photos} index={open} onClose={() => setOpen(null)} onIndexChange={setOpen} />
