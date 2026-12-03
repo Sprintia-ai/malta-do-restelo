@@ -34,3 +34,17 @@ export function responsiveImage(src: string, fallbackWidth = 1080): ResponsiveIm
     srcSet: WIDTHS.map((w) => `${optimizedUrl(src, w)} ${w}w`).join(", "),
   };
 }
+
+/**
+ * onError for an <img> using responsiveImage: if the optimizer fails (not set up,
+ * quota reached…), load the original photo instead of showing a broken image.
+ */
+export function fallBackToOriginal(original: string) {
+  return (e: { currentTarget: HTMLImageElement }) => {
+    const img = e.currentTarget;
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = "1";
+    img.removeAttribute("srcset");
+    img.src = original;
+  };
+}

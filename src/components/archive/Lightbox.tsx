@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { siteContent } from "@/data/timelineData";
-import { responsiveImage } from "@/lib/optimizedImage";
+import { fallBackToOriginal, responsiveImage } from "@/lib/optimizedImage";
 
 export interface LightboxPhoto {
   key: string;
@@ -162,6 +162,7 @@ export default function Lightbox({ photos, index, onClose, onIndexChange }: Prop
                   src={image!.src}
                   srcSet={image!.srcSet}
                   sizes={LIGHTBOX_SIZES}
+                  onError={image!.srcSet ? fallBackToOriginal(photo.src) : undefined}
                   alt={photo.alt}
                   draggable={false}
                   className="max-h-[72vh] w-auto max-w-full select-none rounded-sm object-contain shadow-photo supports-[height:100dvh]:max-h-[72dvh]"

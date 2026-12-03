@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { siteContent } from "@/data/timelineData";
-import { responsiveImage } from "@/lib/optimizedImage";
+import { fallBackToOriginal, responsiveImage } from "@/lib/optimizedImage";
 import Lightbox, { type LightboxPhoto } from "./Lightbox";
 
 interface Props {
@@ -34,6 +34,7 @@ export default function PhotoGrid({ photos, emptyText }: Props) {
                   src={img.src}
                   srcSet={img.srcSet}
                   sizes="(min-width: 1024px) 380px, 50vw"
+                  onError={img.srcSet ? fallBackToOriginal(photo.src) : undefined}
                   alt=""
                   loading="lazy"
                   decoding="async"
