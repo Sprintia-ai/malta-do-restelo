@@ -890,6 +890,14 @@ export const timelineEntries: TimelineEntry[] = [
       },
     ],
   },
+  {
+    id: "almoco-2026",
+    year: 2026,
+    title: "Restaurante Mandarim, Casino Estoril",
+    date: "2026-12-18",
+    organizers: "Miguel e Duarte Sanches",
+    photos: [],
+  },
 ];
 
 /* ================================================================== */
@@ -1182,6 +1190,7 @@ export const siteContent = {
     { label: "Membros", to: "/membros" },
     { label: "Sobre", to: "/sobre" },
     { label: "Próximo Almoço", to: "/proximo-almoco" },
+    { label: "Enviar Fotos", to: "/enviar-fotos" },
   ] satisfies NavItem[],
 
   a11y: {
@@ -1440,6 +1449,53 @@ export const siteContent = {
     photosHeading: "Fotografias",
     memberPhotosHeading: "Fotografias enviadas pela Malta",
     invalidYear: "Não há almoço para esse ano.",
+  },
+
+  sharedPhotos: {
+    pageTitle: (year: number) => `Enviar fotografias — Almoço de Natal ${year}`,
+    heading: "Enviar Fotografias",
+    intro: (year: number) =>
+      `Tirou fotografias no Almoço de Natal de ${year}? Envie-as daqui mesmo, do telemóvel. Ficam logo na galeria do Arquivo ${year}.`,
+    addButton: "Adicionar Fotografias",
+    galleryHeading: "Fotografias da Malta",
+    galleryIntro: "Enviadas pela malta, do telemóvel, durante e depois do almoço.",
+    galleryEmpty: "Ainda ninguém enviou fotografias deste almoço. Seja o primeiro!",
+    galleryLoading: "A carregar as fotografias…",
+    galleryError: "Não foi possível carregar as fotografias. Recarregue a página.",
+    sentBy: (name: string) => `Enviada por ${name}`,
+    photoAlt: (name: string | null) => (name ? `Fotografia enviada por ${name}` : "Fotografia do almoço"),
+    pickTitle: "Escolher fotografias",
+    pickTitleDesktop: "Arraste fotografias para aqui",
+    dropActive: "Largue para adicionar",
+    pickHint: "Da galeria ou da câmara. JPG, PNG, WEBP ou HEIC, até 25 MB cada. Reduzimos o tamanho antes de enviar.",
+    nameLabel: "Enviado por (o seu nome)",
+    namePlaceholder: "Ex.: Miguel Sanches",
+    captionLabel: "Legenda (opcional)",
+    captionPlaceholder: "Ex.: O brinde do Deão",
+    captionHint: "A legenda fica em todas as fotografias deste envio.",
+    selected: (n: number) => (n === 1 ? "1 fotografia escolhida" : `${n} fotografias escolhidas`),
+    remove: (file: string) => `Retirar ${file}`,
+    send: (n: number) => (n === 1 ? "Enviar 1 fotografia" : `Enviar ${n} fotografias`),
+    sending: (done: number, total: number) => `A enviar ${done} de ${total}…`,
+    preparing: "A preparar",
+    uploading: "A enviar",
+    done: "Enviada",
+    failed: "Falhou",
+    retry: "Tentar outra vez",
+    successTitle: "Fotografias enviadas com sucesso!",
+    successBody: (year: number) => `Já estão disponíveis no Arquivo ${year}.`,
+    partialBody: (ok: number, failed: number) =>
+      `${ok} enviada${ok === 1 ? "" : "s"}, ${failed} falhou${failed === 1 ? "" : "ram"}. Pode tentar outra vez as que falharam.`,
+    viewGallery: (year: number) => `Ver a galeria de ${year}`,
+    sendMore: "Enviar mais fotografias",
+    notEnabled: "O envio de fotografias ainda não está ativo. Volte a tentar daqui a pouco.",
+    errors: {
+      "not-configured": "O envio de fotografias ainda não está ativo.",
+      "invalid-type": "Formato não suportado. Use JPG, PNG, WEBP ou HEIC.",
+      "too-large": "Fotografia demasiado grande (máximo 25 MB).",
+      unreadable: "Não foi possível ler esta fotografia.",
+      "upload-failed": "Não foi enviada. Verifique a ligação e tente outra vez.",
+    },
   },
 
   upload: {

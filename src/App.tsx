@@ -12,6 +12,7 @@ import Event from "./pages/Event";
 import Event2025 from "./pages/Event2025";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
+import UploadPhotos from "./pages/UploadPhotos";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/arquivo" element={<Archive />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/proximo-almoco" element={<NextEvent />} />
+          <Route path="/enviar-fotos" element={<UploadPhotos />} />
           <Route path="/almoco-2025" element={<Event2025 />} />
           <Route path="/almoco/:year" element={<Event />} />
           <Route path="*" element={<NotFound />} />

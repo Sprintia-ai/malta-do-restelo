@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ImagePlus } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import PageHeader from "@/components/archive/PageHeader";
 import FilterChips, { type FilterOption } from "@/components/archive/FilterChips";
@@ -11,6 +12,7 @@ import {
   getAllYears,
   getDecades,
   getEntryByYear,
+  nextLunch,
   noLunchYears,
   siteContent,
   undatedEntries,
@@ -104,7 +106,23 @@ export default function Archive() {
             {copy.documentedCount(documented.size, years.length)}
           </p>
         }
-      />
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            to="/enviar-fotos"
+            className="inline-flex items-center gap-2 rounded-xl bg-archive-emerald px-5 py-3 text-sm font-semibold text-archive-night transition-colors hover:bg-archive-emerald-soft"
+          >
+            <ImagePlus className="h-4 w-4" aria-hidden />
+            {siteContent.sharedPhotos.addButton}
+          </Link>
+          <Link
+            to={`/almoco/${nextLunch.year}`}
+            className="inline-flex items-center rounded-xl border-2 border-slate-700 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-slate-500"
+          >
+            {siteContent.sharedPhotos.viewGallery(nextLunch.year)}
+          </Link>
+        </div>
+      </PageHeader>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <FilterChips label={copy.heading} options={options} value={decade} onChange={setDecade} />

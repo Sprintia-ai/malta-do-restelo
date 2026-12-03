@@ -4,11 +4,13 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import PageHeader from "@/components/archive/PageHeader";
 import PhotoGrid from "@/components/archive/PhotoGrid";
 import PhotoDropzone from "@/components/archive/PhotoDropzone";
+import SharedPhotoGallery from "@/components/archive/SharedPhotoGallery";
 import {
   formatLunchDay,
   getAdjacentYears,
   getEntryByYear,
   isValidLunchYear,
+  nextLunch,
   noLunchYears,
   siteContent,
 } from "@/data/timelineData";
@@ -55,6 +57,8 @@ function LunchPage({ year }: { year: number }) {
   useDocumentTitle(siteContent.pageTitles.lunch(year));
   const entry = getEntryByYear(year);
   const noLunchReason = noLunchYears[year];
+  // This year's lunch takes photos from phones (/enviar-fotos) instead of the member upload.
+  const takesPhoneUploads = year === nextLunch.year;
   const { session } = useSupabaseSession();
 
   const memberPhotos = useQuery({
@@ -122,12 +126,16 @@ function LunchPage({ year }: { year: number }) {
         </section>
       )}
 
-      <PhotoDropzone
-        fixedYear={year}
-        showGallery={false}
-        heading={siteContent.upload.heading}
-        intro={siteContent.upload.intro}
-      />
+      <SharedPhotoGallery year={year} showAddButton={takesPhoneUploads} />
+
+      {!takesPhoneUploads && (
+        <PhotoDropzone
+          fixedYear={year}
+          showGallery={false}
+          heading={siteContent.upload.heading}
+          intro={siteContent.upload.intro}
+        />
+      )}
 
       <div className="border-t border-slate-800/80">
         <YearNav year={year} />

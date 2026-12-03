@@ -1,4 +1,5 @@
-import { MapPin, UtensilsCrossed } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ImagePlus, MapPin, UtensilsCrossed } from "lucide-react";
 import PageHeader from "@/components/archive/PageHeader";
 import AvailabilityPoll from "@/components/archive/AvailabilityPoll";
 import MandarimMenu from "@/components/archive/MandarimMenu";
@@ -63,6 +64,14 @@ export default function NextEvent() {
             </dd>
           </div>
         </dl>
+
+        <Link
+          to="/enviar-fotos"
+          className="mt-12 inline-flex items-center gap-2 rounded-xl bg-archive-emerald px-6 py-3.5 text-base font-semibold text-archive-night transition-colors hover:bg-archive-emerald-soft"
+        >
+          <ImagePlus className="h-5 w-5" aria-hidden />
+          {siteContent.sharedPhotos.heading}
+        </Link>
       </section>
 
       <AvailabilityPoll year={year} />
