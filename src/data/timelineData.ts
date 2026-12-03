@@ -9,7 +9,6 @@
  *
  * Still to fill in:
  *  - `members` is empty until the names are added
- *  - `nextLunch.date` / `venue` are null until the 2026 lunch is booked
  */
 
 import heroChristmasDinner from "@/assets/hero-christmas-dinner.jpg";
@@ -953,7 +952,8 @@ export const nextLunch: NextLunch = {
   year: 2026,
   // Organização do Almoço de 2026 a cargo do Miguel e do Duarte Sanches (indicação do próprio)
   organizers: "Miguel e Duarte Sanches",
-  date: null,
+  // Data mais votada na votação de disponibilidade
+  date: "2026-12-18T13:00:00",
   venue: "Restaurante Mandarim",
   address: "Casino Estoril",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante+Mandarim+Casino+Estoril",
