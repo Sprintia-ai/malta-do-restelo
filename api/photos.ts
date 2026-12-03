@@ -15,6 +15,10 @@
 import { head, list, put } from "@vercel/blob";
 
 const FOUNDING_YEAR = 1964;
+
+// Always the store behind BLOB_READ_WRITE_TOKEN — the one api/upload.ts uploads to.
+// Without this the SDK prefers BLOB_STORE_ID (OIDC), which can point at another store.
+const token = () => process.env.BLOB_READ_WRITE_TOKEN;
 const MAX_NAME = 80;
 const MAX_CAPTION = 280;
 
@@ -64,7 +68,7 @@ async function listAll(prefix: string) {
   const blobs: Awaited<ReturnType<typeof list>>["blobs"] = [];
   let cursor: string | undefined;
   do {
-    const page = await list({ prefix, cursor, limit: 1000 });
+    const page = await list({ prefix, cursor, limit: 1000, token: token() });
     blobs.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
@@ -128,7 +132,7 @@ export async function POST(request: Request): Promise<Response> {
   // The photo must really be in our store, in that year's folder.
   let pathname: string;
   try {
-    const blob = await head(body.url);
+    const blob = await head(body.url, { token: token() });
     pathname = blob.pathname;
   } catch {
     return json({ error: "photo-not-found" }, 404);
@@ -149,6 +153,7 @@ export async function POST(request: Request): Promise<Response> {
       addRandomSuffix: false,
       allowOverwrite: true,
       cacheControlMaxAge: 60,
+      token: token(),
     });
   } catch {
     return json({ error: "save-failed" }, 500);
