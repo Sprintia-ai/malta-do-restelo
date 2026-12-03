@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PageHeader from "@/components/archive/PageHeader";
 import PhotoGrid from "@/components/archive/PhotoGrid";
-import PhotoDropzone from "@/components/archive/PhotoDropzone";
+import OpenPhotoUpload from "@/components/archive/OpenPhotoUpload";
 import SharedPhotoGallery from "@/components/archive/SharedPhotoGallery";
 import {
   formatLunchDay,
@@ -128,14 +128,7 @@ function LunchPage({ year }: { year: number }) {
 
       <SharedPhotoGallery year={year} showAddButton={takesPhoneUploads} />
 
-      {!takesPhoneUploads && (
-        <PhotoDropzone
-          fixedYear={year}
-          showGallery={false}
-          heading={siteContent.upload.heading}
-          intro={siteContent.upload.intro}
-        />
-      )}
+      {!takesPhoneUploads && <OpenPhotoUpload fixedYear={year} />}
 
       <div className="border-t border-slate-800/80">
         <YearNav year={year} />

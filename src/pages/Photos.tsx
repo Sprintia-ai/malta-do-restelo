@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import PageHeader from "@/components/archive/PageHeader";
 import PhotoGrid from "@/components/archive/PhotoGrid";
 import FilterChips, { type FilterOption } from "@/components/archive/FilterChips";
-import PhotoDropzone from "@/components/archive/PhotoDropzone";
+import OpenPhotoUpload from "@/components/archive/OpenPhotoUpload";
 import type { LightboxPhoto } from "@/components/archive/Lightbox";
 import { formatEntryYear, getAllStaticPhotos, siteContent } from "@/data/timelineData";
 import { listAllPhotos } from "@/lib/supabase";
@@ -112,7 +112,7 @@ export default function Photos() {
         )}
       </section>
 
-      <PhotoDropzone showGallery={false} />
+      <OpenPhotoUpload />
     </>
   );
 }

@@ -3,7 +3,7 @@ import DecadeMenu from "@/components/archive/DecadeMenu";
 import PhotoStack from "@/components/archive/PhotoStack";
 import Timeline from "@/components/archive/Timeline";
 import NextLunchBanner from "@/components/archive/NextLunchBanner";
-import PhotoDropzone from "@/components/archive/PhotoDropzone";
+import OpenPhotoUpload from "@/components/archive/OpenPhotoUpload";
 import { siteContent, timelineEntries } from "@/data/timelineData";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
@@ -24,7 +24,7 @@ export default function Home() {
         intro={siteContent.home.timelineIntro}
         moreLink={{ to: "/arquivo", label: siteContent.home.timelineLink }}
       />
-      <PhotoDropzone />
+      <OpenPhotoUpload />
     </>
   );
 }

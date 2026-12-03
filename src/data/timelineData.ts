@@ -1445,7 +1445,7 @@ export const siteContent = {
     undocumentedHeading: "Este almoço ainda não foi documentado",
     noLunchHeading: "Sem almoço neste ano",
     undocumentedBody:
-      "Tem fotografias ou lembra-se de alguma história deste ano? Inicie sessão e adicione-as abaixo.",
+      "Tem fotografias deste ano? Adicione-as abaixo, sem precisar de iniciar sessão.",
     photosHeading: "Fotografias",
     memberPhotosHeading: "Fotografias enviadas pela Malta",
     invalidYear: "Não há almoço para esse ano.",
@@ -1501,7 +1501,7 @@ export const siteContent = {
   upload: {
     anchorId: "contribuir",
     heading: "Adicionar fotografias ao arquivo",
-    intro: "Tem fotografias de um almoço? Arraste-as para aqui para ficarem guardadas no arquivo da Malta.",
+    intro: "Tem fotografias de um almoço? Escolha-as aqui, do telemóvel ou do computador, para ficarem guardadas no arquivo da Malta. Não é preciso iniciar sessão.",
     yearLabel: "Ano do almoço",
     unknownYearOption: "Ano por confirmar",
     dropTitle: "Arraste fotografias para aqui",
